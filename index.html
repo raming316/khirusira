@@ -145,11 +145,37 @@ mark{background:#5a4416;color:#ffe9b0;padding:0 2px;border-radius:2px}
 .sheet dt{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.15em;margin-top:14px}
 .sheet dd{margin:4px 0 0;color:#d6d2c3;font-size:15px}
 
+/* 노래 */
+.music{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.tracks{display:grid;gap:10px}
+.trk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:inherit;font-family:inherit;cursor:pointer;transition:border-color .2s}
+.trk:hover,.trk.on{border-color:var(--gold)}
+.trk.on{background:#211c12}
+.trk .no{flex:none;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold2);font-size:14px}
+.trk b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink)}
+.trk small{display:block;color:var(--dim);font-size:12.5px}
+.trk.soon{cursor:default;opacity:.5;border-style:dashed}
+.trk.soon:hover{border-color:var(--line)}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px 26px}
+.player .ro{font-family:var(--serif);letter-spacing:.3em;color:var(--gold);font-size:12px}
+.player h3{font-size:26px;color:var(--gold2);margin:4px 0 2px}
+.player .ds{color:#b9b5a6;font-size:14.5px;margin:0 0 16px}
+.ctl{display:flex;align-items:center;gap:14px}
+.pp{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #e2c27e;background:linear-gradient(#e2c27e,#b98f42);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pp svg{width:20px;height:20px;fill:#1c1508}
+.ctl input[type=range]{flex:1;min-width:0;accent-color:var(--gold);height:4px;cursor:pointer}
+.ctl .tm{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.lyr{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;max-height:340px;overflow:auto;font-family:var(--serif);font-size:15.5px;line-height:2;color:#d6d2c3;white-space:pre-line;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.lyr .cap{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px}
+
 footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center}
 footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);margin-bottom:8px}
 
 @media (max-width:820px){
   .codex{grid-template-columns:1fr}
+  .music{grid-template-columns:1fr}
+  .player{padding:20px 18px;order:-1}
+  .lyr{max-height:240px}
   .toc{position:static;max-height:300px}
   .page{padding:22px 18px}
   section{padding:60px 0}
@@ -161,6 +187,7 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top">KHIRUSIRA</a>
   <a class="m" href="#story">이야기</a>
+  <a class="m" href="#music">노래</a>
   <a class="m" href="#map">대륙</a>
   <a class="m" href="#play">즐기는 법</a>
   <a class="m" href="#people">사람들</a>
@@ -193,6 +220,27 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   </div>
   <div class="seven" id="seven"></div>
   <p class="lead" style="margin-top:22px">일곱 영웅은 별이 멎은 해에 하나둘 모습을 감췄다. 어디로 갔는지 아는 사람은 없다. 노래는 일곱 곡에서 멈췄고, 사람들은 여덟 번째 노래를 기다린다. 리라티온으로 「여덟 번째 노래」를 <b style="color:var(--gold2)">키루시라(Khirusira)</b>라고 한다.</p>
+</div></section>
+
+<section id="music"><div class="wrap">
+  <div class="eyebrow">THE SONGS</div>
+  <h2 class="t">대륙의 노래</h2>
+  <p class="lead">대륙의 노래는 옛말 리라티온으로 부른다. 모두 여덟 곡이고, 지금은 두 곡을 들을 수 있다.</p>
+  <div class="music">
+    <div class="tracks" id="tracks"></div>
+    <div class="player">
+      <div class="ro" id="sro"></div>
+      <h3 id="stt"></h3>
+      <p class="ds" id="sds"></p>
+      <div class="ctl">
+        <button class="pp" id="spp" aria-label="재생"><svg viewBox="0 0 24 24" id="sic"><path d="M7 4v16l13-8z"/></svg></button>
+        <input type="range" id="sbar" min="0" max="1000" value="0" aria-label="재생 위치">
+        <span class="tm" id="stm">0:00 / 0:00</span>
+      </div>
+      <div class="lyr" id="slyr"></div>
+      <audio id="sau" preload="none"></audio>
+    </div>
+  </div>
 </div></section>
 
 <section id="map"><div class="wrap">
@@ -458,6 +506,45 @@ $('#q').addEventListener('input',function(){
 })();
 
 drawChips();drawPeople();openBook=CH.length?CH[0].b:null;if(CH.length)openChunk(0,false);
+})();
+</script>
+<script>
+/* 노래 */
+(function(){
+var SONGS=[
+{id:'khirusira',no:'I',ro:'KHIRUSIRA',t:'키루시라',s:'메인 테마 · 여덟 번째 노래',d:'새로운 영웅을 기다리는 대륙의 합창.',
+l:'Zirakhe\nZirakhe\nNirone sirakhanmi zirakhen\n\nRira munulne yon toreti\nToranri hiyon yara mioimre\nRiyora mione yon toreti\nRirari hiyon miomre\n\nNumukhe! Numukhe!\nNirone sirakhanmi numukhen\nNumukhe! Numukhe!\nNirone sirakhanmi numukhen\n\nRira phanalne yon toreti\nYorane yorin thia thia numumre\n\nRonamre\nRonamre\n\nRirani horoti thakanmi chiramre\nNæruni rönyönimumi thönumre\n\nZirakhe! Numukhe!\nKhirusirari hæmre\nKhirusirari hæmre\nKhirusirari hæmre\n\nKhirusira'},
+{id:'sirakhan-nuphu',no:'II',ro:'SIRAKHAN NUPHU',t:'일곱 영웅',s:'음유시인의 노래',d:'일곱의 이름을 차례로 부르는 음유시인의 노래. 혼자 부르던 노래가 합창으로 커진다.',
+l:'Thoya, Thoya, thumini thoya\nRyana khama thoyalre\nKhamaron, Khamaron\nHæthionmi siralre\n\nPhayora, Phayora\nSirasi rönyö yoralre\nMirya, Mirya\nMuyösirumhi phiyolre\n\nHurunön, Hurunön\nToran mure, khiranre\nNuru, Nuru\nRönyöti ranyami thoyalre\nRion, Rion\nThurumne rirami niyalre\n\nNuphu sirakhan, nuphu sira\nHaroninri yoralre\nSirari riare\n\nKhirusira\nHiyon miomse?'}
+];
+var SOON=[['III','Thiaran','첫째의 나라'],['IV','Thumirön','눈의 나라'],['V','Sirumrön','숲의 나라'],['VI','Ryanaran','해의 나라'],['VII','Hayathonin','바람의 도시들'],['VIII','Phiyothon','맹세의 성']];
+var $=function(s){return document.getElementById(s)},au=$('sau'),cur=-1,drag=false;
+var PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+function fmt(x){if(!isFinite(x))x=0;x=Math.floor(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+function list(){
+  var h='';
+  SONGS.forEach(function(s,i){h+='<button class="trk'+(i===cur?' on':'')+'" data-i="'+i+'"><span class="no">'+s.no+'</span><span><b>'+s.t+'</b><small>'+s.ro+' · '+s.s+'</small></span></button>'});
+  SOON.forEach(function(s){h+='<div class="trk soon"><span class="no">'+s[0]+'</span><span><b>'+s[2]+'</b><small>'+s[1].toUpperCase()+' · 준비 중</small></span></div>'});
+  $('tracks').innerHTML=h;
+}
+function load(i,play){
+  cur=i;var s=SONGS[i];
+  au.src='audio/'+s.id+'.mp3';
+  $('sro').textContent=s.ro;$('stt').textContent=s.t;$('sds').textContent=s.d;
+  $('slyr').innerHTML='<span class="cap">리라티온 가사</span>';$('slyr').appendChild(document.createTextNode(s.l));$('slyr').scrollTop=0;
+  $('sbar').value=0;$('stm').textContent='0:00 / 0:00';
+  list();if(play)au.play();
+}
+$('tracks').addEventListener('click',function(e){var b=e.target.closest('button.trk');if(!b)return;var i=+b.dataset.i;if(i===cur){au.paused?au.play():au.pause()}else load(i,true)});
+$('spp').addEventListener('click',function(){au.paused?au.play():au.pause()});
+au.addEventListener('play',function(){$('sic').innerHTML=PAUSE;$('spp').setAttribute('aria-label','멈춤')});
+au.addEventListener('pause',function(){$('sic').innerHTML=PLAY;$('spp').setAttribute('aria-label','재생')});
+au.addEventListener('timeupdate',function(){if(!drag&&au.duration)$('sbar').value=Math.round(au.currentTime/au.duration*1000);$('stm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)});
+au.addEventListener('loadedmetadata',function(){$('stm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)});
+au.addEventListener('ended',function(){load((cur+1)%SONGS.length,true)});
+$('sbar').addEventListener('input',function(){drag=true});
+$('sbar').addEventListener('change',function(){if(au.duration)au.currentTime=this.value/1000*au.duration;drag=false});
+load(0,false);
 })();
 </script>
 </body>
