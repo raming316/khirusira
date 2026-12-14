@@ -165,7 +165,11 @@ mark{background:#5a4416;color:#ffe9b0;padding:0 2px;border-radius:2px}
 .pp svg{width:20px;height:20px;fill:#1c1508}
 .ctl input[type=range]{flex:1;min-width:0;accent-color:var(--gold);height:4px;cursor:pointer}
 .ctl .tm{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
-.lyr{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;max-height:340px;overflow:auto;font-family:var(--serif);font-size:15.5px;line-height:2;color:#d6d2c3;white-space:pre-line;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.lyr{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;max-height:340px;overflow:auto;font-family:var(--serif);font-size:15.5px;line-height:2;color:#d6d2c3;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.lyr .ln{margin-bottom:9px;line-height:1.5}
+.lyr .ri{display:block;color:var(--ink)}
+.lyr .ko{display:block;font-family:var(--sans);font-size:12.5px;color:var(--dim)}
+.lyr .gap{height:14px}
 .lyr .cap{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px}
 
 footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center}
@@ -513,9 +517,9 @@ drawChips();drawPeople();openBook=CH.length?CH[0].b:null;if(CH.length)openChunk(
 (function(){
 var SONGS=[
 {id:'khirusira',no:'I',ro:'KHIRUSIRA',t:'키루시라',s:'메인 테마 · 여덟 번째 노래',d:'새로운 영웅을 기다리는 대륙의 합창.',
-l:'Zirakhe\nZirakhe\nNirone sirakhanmi zirakhen\n\nRira munulne yon toreti\nToranri hiyon yara mioimre\nRiyora mione yon toreti\nRirari hiyon miomre\n\nNumukhe! Numukhe!\nNirone sirakhanmi numukhen\nNumukhe! Numukhe!\nNirone sirakhanmi numukhen\n\nRira phanalne yon toreti\nYorane yorin thia thia numumre\n\nRonamre\nRonamre\n\nRirani horoti thakanmi chiramre\nNæruni rönyönimumi thönumre\n\nZirakhe! Numukhe!\nKhirusirari hæmre\nKhirusirari hæmre\nKhirusirari hæmre\n\nKhirusira'},
+l:'Zirakhe|찬양하라\nZirakhe|찬양하라\nNirone sirakhanmi zirakhen|새로운 영웅을 찬양할지어다\n\nRira munulne yon toreti|별이 잠든 이 땅에\nToranri hiyon yara mioimre|군주가 마침내 돌아오리라\nRiyora mione yon toreti|여명이 드리우는 이 땅에\nRirari hiyon miomre|별이 마침내 당도하리라\n\nNumukhe! Numukhe!|경배하라, 경배하라\nNirone sirakhanmi numukhen|새로운 영웅을 경배하라\nNumukhe! Numukhe!|경배하라, 경배하라\nNirone sirakhanmi numukhen|새로운 영웅을 경배하라\n\nRira phanalne yon toreti|별이 가꾸어 낸 이 대지에\nYorane yorin thia thia numumre|가는 길 하나하나 숭배하리라\n\nRonamre|맞이하리라\nRonamre|맞이하리라\n\nRirani horoti thakanmi chiramre|별의 심장에 칼을 꽂으리라\nNæruni rönyönimumi thönumre|영원한 악몽을 끝내리라\n\nZirakhe! Numukhe!|찬양하라, 경배하라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\n\nKhirusira|키루시라'},
 {id:'sirakhan-nuphu',no:'II',ro:'SIRAKHAN NUPHU',t:'일곱 영웅',s:'음유시인의 노래',d:'일곱의 이름을 차례로 부르는 음유시인의 노래. 혼자 부르던 노래가 합창으로 커진다.',
-l:'Thoya, Thoya, thumini thoya\nRyana khama thoyalre\nKhamaron, Khamaron\nHæthionmi siralre\n\nPhayora, Phayora\nSirasi rönyö yoralre\nMirya, Mirya\nMuyösirumhi phiyolre\n\nHurunön, Hurunön\nToran mure, khiranre\nNuru, Nuru\nRönyöti ranyami thoyalre\nRion, Rion\nThurumne rirami niyalre\n\nNuphu sirakhan, nuphu sira\nHaroninri yoralre\nSirari riare\n\nKhirusira\nHiyon miomse?'}
+l:'Thoya, Thoya, thumini thoya|토야, 토야, 눈의 지킴이\nRyana khama thoyalre|해가 세 번 뜨도록 지켰다\nKhamaron, Khamaron|카마론, 카마론\nHæthionmi siralre|마법을 노래했다\n\nPhayora, Phayora|파요라, 파요라\nSirasi rönyö yoralre|노래로 어둠이 물러갔다\nMirya, Mirya|미랴, 미랴\nMuyösirumhi phiyolre|안개 숲과 맹세했다\n\nHurunön, Hurunön|후루넌, 후루넌\nToran mure, khiranre|왕이 아니다, 사람이다\nNuru, Nuru|누루, 누루\nRönyöti ranyami thoyalre|어둠 속에서 빛을 지켰다\nRion, Rion|리온, 리온\nThurumne rirami niyalre|떨어질 별을 보았다\n\nNuphu sirakhan, nuphu sira|일곱 영웅, 일곱 노래\nHaroninri yoralre|그들은 떠났다\nSirari riare|노래는 살아 있다\n\nKhirusira|여덟 번째 노래는\nHiyon miomse?|마침내 올까?'}
 ];
 var SOON=[['III','Thiaran','첫째의 나라'],['IV','Thumirön','눈의 나라'],['V','Sirumrön','숲의 나라'],['VI','Ryanaran','해의 나라'],['VII','Hayathonin','바람의 도시들'],['VIII','Phiyothon','맹세의 성']];
 var $=function(s){return document.getElementById(s)},au=$('sau'),cur=-1,drag=false;
@@ -531,7 +535,7 @@ function load(i,play){
   cur=i;var s=SONGS[i];
   au.src='audio/'+s.id+'.mp3';
   $('sro').textContent=s.ro;$('stt').textContent=s.t;$('sds').textContent=s.d;
-  $('slyr').innerHTML='<span class="cap">리라티온 가사</span>';$('slyr').appendChild(document.createTextNode(s.l));$('slyr').scrollTop=0;
+  $('slyr').innerHTML='<span class="cap">리라티온 가사 · 뜻</span>'+s.l.split('\n').map(function(x){if(!x)return '<div class="gap"></div>';var p=x.split('|');return '<div class="ln"><span class="ri">'+p[0]+'</span><span class="ko">'+p[1]+'</span></div>'}).join('');$('slyr').scrollTop=0;
   $('sbar').value=0;$('stm').textContent='0:00 / 0:00';
   list();if(play)au.play();
 }
