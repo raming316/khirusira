@@ -277,7 +277,7 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 <section id="music"><div class="wrap">
   <div class="eyebrow">THE SONGS</div>
   <h2 class="t">대륙의 노래</h2>
-  <p class="lead">대륙의 노래는 옛말 리라티온으로 부른다. 모두 여덟 곡이고, 지금은 두 곡을 들을 수 있다.</p>
+  <p class="lead">대륙의 노래는 옛말 리라티온으로 부른다. 메인 테마와 일곱 영웅의 노래, 다섯 나라의 노래와 성지의 찬가까지 모두 여덟 곡이다.</p>
   <div class="music">
     <div class="tracks" id="tracks"></div>
     <div class="player">
@@ -299,7 +299,7 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   <div class="eyebrow">THE CONTINENT</div>
   <h2 class="t">다섯 나라와 성지</h2>
   <p class="lead">서쪽의 깊은 호수 한가운데에 성지가 있고, 그 둘레로 다섯 나라가 자리 잡았다. 동쪽 끝은 안개에 가려 있다. 그 너머에 무엇이 있는지는 아무도 모른다.</p>
-  <div class="mapbox"><a href="img/map.webp" target="_blank" rel="noopener" aria-label="지도를 새 창에서 크게 보기"><img src="img/map.webp" width="2000" height="2200" loading="lazy" alt="리라도르 대륙 지도. 북쪽 투미런, 가운데 티아란, 동쪽 시룸런, 남쪽 랴나란, 서쪽 하야토닌과 별의 호수"></a></div>
+  <div class="mapbox"><a href="img/map.webp?v=2" target="_blank" rel="noopener" aria-label="지도를 새 창에서 크게 보기"><img src="img/map.webp?v=2" width="2000" height="2200" loading="lazy" alt="리라도르 대륙 지도. 북쪽 투미런, 가운데 티아란, 동쪽 시룸런, 남쪽 랴나란, 서쪽 하야토닌과 별의 호수"></a></div>
   <p class="maphint">지도를 누르면 크게 볼 수 있다.</p>
   <div class="grid g3 realms" id="realms"></div>
 </div></section>
@@ -389,7 +389,7 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 
 <div class="modal" id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 (function(){
 var D=window.KS||{books:[],people:[]};
@@ -586,9 +586,21 @@ var SONGS=[
 {id:'khirusira',no:'I',ro:'KHIRUSIRA',t:'키루시라',len:'3:42',s:'메인 테마 · 여덟 번째 노래',d:'새로운 영웅을 기다리는 대륙의 합창.',
 l:'Zirakhe|찬양하라\nZirakhe|찬양하라\nNirone sirakhanmi zirakhen|새로운 영웅을 찬양할지어다\n\nRira munulne yon toreti|별이 잠든 이 땅에\nToranri hiyon yara mioimre|군주가 마침내 돌아오리라\nRiyora mione yon toreti|여명이 드리우는 이 땅에\nRirari hiyon miomre|별이 마침내 당도하리라\n\nNumukhe! Numukhe!|경배하라, 경배하라\nNirone sirakhanmi numukhen|새로운 영웅을 경배하라\nNumukhe! Numukhe!|경배하라, 경배하라\nNirone sirakhanmi numukhen|새로운 영웅을 경배하라\n\nRira phanalne yon toreti|별이 가꾸어 낸 이 대지에\nYorane yorin thia thia numumre|가는 길 하나하나 숭배하리라\n\nRonamre|맞이하리라\nRonamre|맞이하리라\n\nRirani horoti thakanmi chiramre|별의 심장에 칼을 꽂으리라\nNæruni rönyönimumi thönumre|영원한 악몽을 끝내리라\n\nZirakhe! Numukhe!|찬양하라, 경배하라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\n\nKhirusira|키루시라'},
 {id:'sirakhan-nuphu',no:'II',ro:'SIRAKHAN NUPHU',t:'일곱 영웅',len:'2:48',s:'음유시인의 노래',d:'일곱의 이름을 차례로 부르는 음유시인의 노래. 혼자 부르던 노래가 합창으로 커진다.',
-l:'Thoya, Thoya, thumini thoya|토야, 토야, 눈의 지킴이\nRyana khama thoyalre|해가 세 번 뜨도록 지켰다\nKhamaron, Khamaron|카마론, 카마론\nHæthionmi siralre|마법을 노래했다\n\nPhayora, Phayora|파요라, 파요라\nSirasi rönyö yoralre|노래로 어둠이 물러갔다\nMirya, Mirya|미랴, 미랴\nMuyösirumhi phiyolre|안개 숲과 맹세했다\n\nHurunön, Hurunön|후루넌, 후루넌\nToran mure, khiranre|왕이 아니다, 사람이다\nNuru, Nuru|누루, 누루\nRönyöti ranyami thoyalre|어둠 속에서 빛을 지켰다\nRion, Rion|리온, 리온\nThurumne rirami niyalre|떨어질 별을 보았다\n\nNuphu sirakhan, nuphu sira|일곱 영웅, 일곱 노래\nHaroninri yoralre|그들은 떠났다\nSirari riare|노래는 살아 있다\n\nKhirusira|여덟 번째 노래는\nHiyon miomse?|마침내 올까?'}
+l:'Thoya, Thoya, thumini thoya|토야, 토야, 눈의 지킴이\nRyana khama thoyalre|해가 세 번 뜨도록 지켰다\nKhamaron, Khamaron|카마론, 카마론\nHæthionmi siralre|마법을 노래했다\n\nPhayora, Phayora|파요라, 파요라\nSirasi rönyö yoralre|노래로 어둠이 물러갔다\nMirya, Mirya|미랴, 미랴\nMuyösirumhi phiyolre|안개 숲과 맹세했다\n\nHurunön, Hurunön|후루넌, 후루넌\nToran mure, khiranre|왕이 아니다, 사람이다\nNuru, Nuru|누루, 누루\nRönyöti ranyami thoyalre|어둠 속에서 빛을 지켰다\nRion, Rion|리온, 리온\nThurumne rirami niyalre|떨어질 별을 보았다\n\nNuphu sirakhan, nuphu sira|일곱 영웅, 일곱 노래\nHaroninri yoralre|그들은 떠났다\nSirari riare|노래는 살아 있다\n\nKhirusira|여덟 번째 노래는\nHiyon miomse?|마침내 올까?'},
+{id:'thiaran',no:'III',ro:'THIARAN',t:'첫째의 나라',len:'1:47',s:'티아란의 노래',d:'기사단의 맹세. 후렴은 티아란의 기사들이 실제로 하는 맹세 그대로다.',
+l:'Thia toran, thia phiyo|첫 왕, 첫 맹세\nThia tore, Thiaran|첫 땅, 티아란\nPhani thurure, tore thanare|씨앗이 떨어지고 땅이 푸르다\nKharothanin toreti riare|기사들이 이 땅에 산다\n\nRyanahi riraki phiyoren|해와 별에게 맹세합니다\nThoyamren|지키겠습니다\nRyanahi riraki phiyoren|해와 별에게 맹세합니다\nThoyamren|지키겠습니다\n\nRira thurure, toran niyare|별이 떨어지고 왕이 바라본다\nKharothanin yoramre|기사들은 가리라\nRönyö mione toreki|어둠이 오는 땅으로\nKharothanin yoramre|기사들은 가리라\n\nRyanahi riraki phiyoren|해와 별에게 맹세합니다\nThoyamren|지키겠습니다\nThiaran, Thiaran|티아란, 티아란\nThoyamren|지키겠습니다'},
+{id:'thumiron',no:'IV',ro:'THUMIRÖN',t:'눈의 나라',len:'1:07',s:'투미런의 노래',d:'별이 떨어지는 밤마다 큰북을 한 번 친다. 폭풍의 성 사람들의 싸움 노래.',
+l:'Höyö! Höyö!|폭풍! 폭풍!\nThumi tore, thumu khiran|눈의 땅, 큰 사람\nHöyö! Höyö!|폭풍! 폭풍!\nAroninri höyöre|우리가 폭풍이다\n\nRira thurure, thion thia|별이 떨어진다, 북 한 번\nThakame, thakame|싸우자, 싸우자\nRönyö miore, thion thia|어둠이 온다, 북 한 번\nThakame, thakame|싸우자, 싸우자\n\nHöyö! Höyö!|폭풍! 폭풍!\nMu humure, mu yorare|죽지 않는다, 물러가지 않는다\nHöyö! Höyö!|폭풍! 폭풍!\nAroninri höyöre|우리가 폭풍이다\n\nThoyamre|지키리라'},
+{id:'sirumron',no:'V',ro:'SIRUMRÖN',t:'숲의 나라',len:'3:05',s:'시룸런의 노래',d:'숲은 모두 보았지만 노래하지 않는다. 안개 숲에 낮게 깔리는 노래.',
+l:'Muyö, muyö, muyösirum|안개, 안개, 안개 숲\nSirumri niyare|숲은 본다\nMuyö, muyö, muyösirum|안개, 안개, 안개 숲\nSirumri mu sirare|숲은 노래하지 않는다\n\nHurin, hurin, thoyakhe|달이여, 달이여, 지켜라\nHurin, hurin, thoyakhe|달이여, 달이여, 지켜라\n\nSirakhan khama sirumti miolre|영웅 셋이 숲에서 왔다\nSirakhan khama muyöki yoralre|영웅 셋이 안개로 갔다\nSirumri niyalre|숲은 보았다\nSirumri mu sirare|숲은 노래하지 않는다\n\nHurin, hurin, thoyakhe|달이여, 달이여, 지켜라\nMunukhe, munukhe, sirum|잠들라, 잠들라, 숲이여'},
+{id:'ryanaran',no:'VI',ro:'RYANARAN',t:'해의 나라',len:'1:34',s:'랴나란의 노래',d:'떨어지는 별 말고 뜨는 해를 보라. 말을 달리며 부르는 노래.',
+l:'Ryana! Ryana! Ranya ryana|해여! 해여! 밝은 해\nAroninri ryanani khiranin|우리는 해의 사람들\nKhiyalmi surume|술을 마시자\nRiraki! Riraki!|별에게! 별에게!\n\nYorame! Yorame!|가자! 가자!\nNiro toran, niro tore|새 왕, 새 땅\nYorame! Yorame!|가자! 가자!\nRyanari aronini|해는 우리의 것\n\nRira thurure, mu niyakhe|별이 떨어진다, 보지 마라\nRyana miore, niyakhe|해가 온다, 보아라\nThakanmi ranyakhe|칼을 빛내라\nRiraki! Riraki!|별에게! 별에게!\n\nYorame! Yorame!|가자! 가자!\nNiro toran, niro tore|새 왕, 새 땅\nYorame! Yorame!|가자! 가자!\nRyanaran!|랴나란!'},
+{id:'hayathonin',no:'VII',ro:'HAYATHONIN',t:'바람의 도시들',len:'1:15',s:'하야토닌의 노래',d:'부두와 주점에서 동전을 세며 주고받는 뱃노래.',
+l:'Haya, haya, hayani toran mure|바람아, 바람아, 바람에게는 왕이 없다\n(Haya! Haya!)|(바람아! 바람아!)\nNuruki yorame, Riranaki yorame|바다로 가자, 별의 호수로 가자\n(Haya! Haya!)|(바람아! 바람아!)\n\nThal thia, thal rio, thal khama|동전 하나, 동전 둘, 동전 셋\nRira thumure, khin thomore|별은 멀고 글은 가깝다\nThal thia, thal rio, thal khama|동전 하나, 동전 둘, 동전 셋\nRiraki!|별에게!\n\nToran miore, thalmi niyare|왕이 와서 동전을 본다\n(Haya! Haya!)|(바람아! 바람아!)\nKharothan miore, thalmi niyare|기사가 와서 동전을 본다\n(Haya! Haya!)|(바람아! 바람아!)\n\nThal thia, thal rio, thal khama|동전 하나, 동전 둘, 동전 셋\nRira thumure, khin thomore|별은 멀고 글은 가깝다\nThal thia, thal rio, thal khama|동전 하나, 동전 둘, 동전 셋\nRiraki! Riraki!|별에게! 별에게!'},
+{id:'phiyothon',no:'VIII',ro:'PHIYOTHON',t:'맹세의 성',len:'1:57',s:'성지의 노래',d:'종소리 하나로 시작하는 신전의 찬가. 악기 없이 목소리로만 부른다.',
+l:'Ziran, Ziran|지란이여, 지란이여\nZirakhen|찬양하십시오\nKha\'rani phiyo|카라의 맹세\nAroninni phiyo|우리의 맹세\n\nRyanahi riraki phiyoren|해와 별에게 맹세합니다\nRira munure|별이 잠든다\nRyanahi riraki phiyoren|해와 별에게 맹세합니다\nRira hæmre|별이 깨어나리라\n\nRönyöti sirame|어둠 속에서 노래하자\nRönyöti sirame|어둠 속에서 노래하자\nSirari ranyare|노래는 밝다\n\nZiran, Ziran|지란이여, 지란이여\nZirakhen|찬양하십시오'}
 ];
-var SOON=[['III','Thiaran','첫째의 나라'],['IV','Thumirön','눈의 나라'],['V','Sirumrön','숲의 나라'],['VI','Ryanaran','해의 나라'],['VII','Hayathonin','바람의 도시들'],['VIII','Phiyothon','맹세의 성']];
+var SOON=[];
 var $=function(s){return document.getElementById(s)},au=$('sau'),cur=-1,drag=false;
 var PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 var WAVE='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
