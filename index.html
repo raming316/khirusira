@@ -70,7 +70,8 @@ h2.t{font-size:clamp(26px,4vw,38px);color:var(--ink);margin-bottom:14px}
 
 /* 지도 */
 .mapbox{background:#0a0b12;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto}
-.mapbox img{display:block;width:100%;min-width:640px;height:auto;border-radius:4px}
+.mapbox img{display:block;width:100%;min-width:760px;height:auto;border-radius:4px}
+.maphint{margin:8px 2px 0;font-size:13px;color:var(--dim)}
 .realms{margin-top:22px}
 .realm{cursor:pointer;transition:border-color .2s,transform .2s;border-left:3px solid var(--c,var(--gold))}
 .realm:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -298,7 +299,8 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   <div class="eyebrow">THE CONTINENT</div>
   <h2 class="t">다섯 나라와 성지</h2>
   <p class="lead">서쪽의 깊은 호수 한가운데에 성지가 있고, 그 둘레로 다섯 나라가 자리 잡았다. 동쪽 끝은 안개에 가려 있다. 그 너머에 무엇이 있는지는 아무도 모른다.</p>
-  <div class="mapbox"><img src="img/map.svg" alt="리라도르 대륙 지도"></div>
+  <div class="mapbox"><a href="img/map.webp" target="_blank" rel="noopener" aria-label="지도를 새 창에서 크게 보기"><img src="img/map.webp" width="2000" height="2200" loading="lazy" alt="리라도르 대륙 지도. 북쪽 투미런, 가운데 티아란, 동쪽 시룸런, 남쪽 랴나란, 서쪽 하야토닌과 별의 호수"></a></div>
+  <p class="maphint">지도를 누르면 크게 볼 수 있다.</p>
   <div class="grid g3 realms" id="realms"></div>
 </div></section>
 
