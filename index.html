@@ -172,6 +172,44 @@ mark{background:#5a4416;color:#ffe9b0;padding:0 2px;border-radius:2px}
 .lyr .gap{height:14px}
 .lyr .cap{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px}
 
+/* 아래 재생 바 */
+body{padding-bottom:72px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(14,15,23,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bar .in{max-width:1080px;margin:0 auto;height:68px;padding:0 20px;display:flex;align-items:center;gap:8px}
+.ib{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#c9c5b6;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.ib:hover{color:var(--gold2);background:var(--panel)}
+.ib svg{width:18px;height:18px;fill:currentColor}
+.ib.on{color:var(--gold2)}
+.ib i{position:absolute;right:3px;top:3px;font:700 9px/13px var(--sans);width:13px;height:13px;border-radius:50%;background:var(--gold);color:#1c1508;text-align:center}
+.bar .pp{width:42px;height:42px}
+.bnow{flex:0 1 190px;min-width:0;margin-left:8px;background:none;border:0;padding:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.bnow b,.bnow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.bnow b{font-family:var(--serif);font-size:15px;color:var(--gold2)}
+.bnow small{font-size:11.5px;color:var(--dim)}
+.bseek{flex:1;display:flex;align-items:center;gap:10px;min-width:0;margin:0 8px}
+.bseek input{flex:1;min-width:0}
+.bseek span{flex:none;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.rg0{-webkit-appearance:none;appearance:none;height:4px;margin:0;border-radius:2px;cursor:pointer;background:linear-gradient(90deg,var(--gold) var(--p,0%),#34374b var(--p,0%))}
+.rg0::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold2)}
+.rg0::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--gold2)}
+.vbox{display:flex;align-items:center;gap:4px}
+.vbox input{width:84px}
+.novol .vbox input{display:none}
+.plpop{position:fixed;right:max(20px,calc((100vw - 1040px)/2));bottom:80px;z-index:41;width:min(340px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 160px));overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.plpop .hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);letter-spacing:.3em;font-size:12px;color:var(--gold);padding:0 4px 8px}
+.plpop .hd button{background:none;border:0;color:var(--dim);font-size:22px;line-height:1;cursor:pointer;width:32px;height:32px}
+.plpop .pv{display:none;padding:2px 4px 12px}
+.pl{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:6px;padding:9px 8px;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.pl:hover{background:var(--bg2)}
+.pl.on{background:#211c12}
+.pl .n{flex:none;width:26px;font-family:var(--serif);font-size:12px;color:var(--dim)}
+.pl .w{flex:1;min-width:0}
+.pl b{display:block;font-family:var(--serif);font-size:14.5px;line-height:1.4}
+.pl.on b{color:var(--gold2)}
+.pl small{display:block;font-size:11.5px;color:var(--dim);line-height:1.4}
+.pl .du{flex:none;font-size:12px;color:var(--dim)}
+.pl.soon{opacity:.45;cursor:default}.pl.soon:hover{background:none}
+
 footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center}
 footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);margin-bottom:8px}
 
@@ -180,6 +218,15 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   .music{grid-template-columns:1fr}
   .player{padding:20px 18px;order:-1}
   .lyr{max-height:240px}
+  .bar .in{padding:0 12px;gap:2px}
+  .bar .vbox{display:none}
+  .bseek{position:absolute;left:0;right:0;top:-2px;margin:0}
+  .bseek span{display:none}
+  .bnow{flex:1}
+  .plpop{right:12px}
+  .plpop .pv{display:flex}
+  .novol .plpop .pv{display:flex}
+  .plpop .vbox input{flex:1;width:auto}
   .toc{position:static;max-height:300px}
   .page{padding:22px 18px}
   section{padding:60px 0}
@@ -319,6 +366,22 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   키루시라 · 여덟 번째 노래<br>
   이 안내서의 인물 · 나라 · 사건은 모두 지어낸 것입니다. 등장인물은 모두 성인입니다.
 </div></footer>
+
+<div class="plpop" id="plpop" hidden role="dialog" aria-label="재생 목록">
+  <div class="hd"><span>PLAYLIST</span><button id="plx" aria-label="재생 목록 닫기">×</button></div>
+  <div class="vbox pv"><button class="ib vm" aria-label="음소거"></button><input class="rg0 vr" type="range" min="0" max="100" value="70" aria-label="음량"></div>
+  <div id="pll"></div>
+</div>
+<div class="bar" id="bar" role="region" aria-label="음악 재생"><div class="in">
+  <button class="ib" id="bprev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19.5 5v14L9 12z"/></svg></button>
+  <button class="pp" id="bpp" aria-label="재생"><svg viewBox="0 0 24 24" id="bic"><path d="M7 4v16l13-8z"/></svg></button>
+  <button class="ib" id="bnext" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M15.8 5H18v14h-2.2zM4.5 5v14L15 12z"/></svg></button>
+  <button class="bnow" id="bnow" aria-label="노래 화면으로 가기"><b id="btt"></b><small id="bss"></small></button>
+  <div class="bseek"><span id="bcur">0:00</span><input class="rg0" type="range" id="bbar" min="0" max="1000" value="0" aria-label="재생 위치"><span id="bdur">0:00</span></div>
+  <button class="ib" id="brep"></button>
+  <div class="vbox"><button class="ib vm" aria-label="음소거"></button><input class="rg0 vr" type="range" min="0" max="100" value="70" aria-label="음량"></div>
+  <button class="ib" id="blist" aria-label="재생 목록 열기" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h11v2H4zM4 11h11v2H4zM4 16h7v2H4zM17 11.5l5 3.5-5 3.5z"/></svg></button>
+</div></div>
 
 <div class="modal" id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 
@@ -516,39 +579,89 @@ drawChips();drawPeople();openBook=CH.length?CH[0].b:null;if(CH.length)openChunk(
 /* 노래 */
 (function(){
 var SONGS=[
-{id:'khirusira',no:'I',ro:'KHIRUSIRA',t:'키루시라',s:'메인 테마 · 여덟 번째 노래',d:'새로운 영웅을 기다리는 대륙의 합창.',
+{id:'khirusira',no:'I',ro:'KHIRUSIRA',t:'키루시라',len:'3:42',s:'메인 테마 · 여덟 번째 노래',d:'새로운 영웅을 기다리는 대륙의 합창.',
 l:'Zirakhe|찬양하라\nZirakhe|찬양하라\nNirone sirakhanmi zirakhen|새로운 영웅을 찬양할지어다\n\nRira munulne yon toreti|별이 잠든 이 땅에\nToranri hiyon yara mioimre|군주가 마침내 돌아오리라\nRiyora mione yon toreti|여명이 드리우는 이 땅에\nRirari hiyon miomre|별이 마침내 당도하리라\n\nNumukhe! Numukhe!|경배하라, 경배하라\nNirone sirakhanmi numukhen|새로운 영웅을 경배하라\nNumukhe! Numukhe!|경배하라, 경배하라\nNirone sirakhanmi numukhen|새로운 영웅을 경배하라\n\nRira phanalne yon toreti|별이 가꾸어 낸 이 대지에\nYorane yorin thia thia numumre|가는 길 하나하나 숭배하리라\n\nRonamre|맞이하리라\nRonamre|맞이하리라\n\nRirani horoti thakanmi chiramre|별의 심장에 칼을 꽂으리라\nNæruni rönyönimumi thönumre|영원한 악몽을 끝내리라\n\nZirakhe! Numukhe!|찬양하라, 경배하라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\nKhirusirari hæmre|여덟 번째 노래가 깨어나리라\n\nKhirusira|키루시라'},
-{id:'sirakhan-nuphu',no:'II',ro:'SIRAKHAN NUPHU',t:'일곱 영웅',s:'음유시인의 노래',d:'일곱의 이름을 차례로 부르는 음유시인의 노래. 혼자 부르던 노래가 합창으로 커진다.',
+{id:'sirakhan-nuphu',no:'II',ro:'SIRAKHAN NUPHU',t:'일곱 영웅',len:'2:48',s:'음유시인의 노래',d:'일곱의 이름을 차례로 부르는 음유시인의 노래. 혼자 부르던 노래가 합창으로 커진다.',
 l:'Thoya, Thoya, thumini thoya|토야, 토야, 눈의 지킴이\nRyana khama thoyalre|해가 세 번 뜨도록 지켰다\nKhamaron, Khamaron|카마론, 카마론\nHæthionmi siralre|마법을 노래했다\n\nPhayora, Phayora|파요라, 파요라\nSirasi rönyö yoralre|노래로 어둠이 물러갔다\nMirya, Mirya|미랴, 미랴\nMuyösirumhi phiyolre|안개 숲과 맹세했다\n\nHurunön, Hurunön|후루넌, 후루넌\nToran mure, khiranre|왕이 아니다, 사람이다\nNuru, Nuru|누루, 누루\nRönyöti ranyami thoyalre|어둠 속에서 빛을 지켰다\nRion, Rion|리온, 리온\nThurumne rirami niyalre|떨어질 별을 보았다\n\nNuphu sirakhan, nuphu sira|일곱 영웅, 일곱 노래\nHaroninri yoralre|그들은 떠났다\nSirari riare|노래는 살아 있다\n\nKhirusira|여덟 번째 노래는\nHiyon miomse?|마침내 올까?'}
 ];
 var SOON=[['III','Thiaran','첫째의 나라'],['IV','Thumirön','눈의 나라'],['V','Sirumrön','숲의 나라'],['VI','Ryanaran','해의 나라'],['VII','Hayathonin','바람의 도시들'],['VIII','Phiyothon','맹세의 성']];
 var $=function(s){return document.getElementById(s)},au=$('sau'),cur=-1,drag=false;
 var PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+var WAVE='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+var MUTE='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+var REP='<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zM17 17H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>';
+var RNAME={all:'전체 반복',one:'한 곡 반복',off:'반복 안 함'};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var rep=get('khirusira_rep');if(!RNAME[rep])rep='all';
+var vol=parseFloat(get('khirusira_vol'));if(!(vol>=0&&vol<=1))vol=.7;
+var muted=get('khirusira_mute')==='1';
+var VR=[].slice.call(document.querySelectorAll('.vr')),VM=[].slice.call(document.querySelectorAll('.vm'));
+au.volume=.5;if(au.volume!==.5)document.body.classList.add('novol'); /* iOS처럼 음량을 못 바꾸는 기기는 음소거만 */
 function fmt(x){if(!isFinite(x))x=0;x=Math.floor(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
-function list(){
-  var h='';
-  SONGS.forEach(function(s,i){h+='<button class="trk'+(i===cur?' on':'')+'" data-i="'+i+'"><span class="no">'+s.no+'</span><span><b>'+s.t+'</b><small>'+s.ro+' · '+s.s+'</small></span></button>'});
-  SOON.forEach(function(s){h+='<div class="trk soon"><span class="no">'+s[0]+'</span><span><b>'+s[2]+'</b><small>'+s[1].toUpperCase()+' · 준비 중</small></span></div>'});
-  $('tracks').innerHTML=h;
+function play(){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+function toggle(){au.paused?play():au.pause()}
+function applyVol(){
+  au.volume=vol;au.muted=muted;var off=muted||vol===0;
+  VR.forEach(function(r){r.value=Math.round(vol*100);r.style.setProperty('--p',(off?0:vol*100)+'%')});
+  VM.forEach(function(b){b.innerHTML='<svg viewBox="0 0 24 24">'+(off?MUTE:WAVE)+'</svg>';b.setAttribute('aria-label',off?'소리 켜기':'음소거')});
 }
-function load(i,play){
+function saveVol(){applyVol();put('khirusira_vol',String(vol));put('khirusira_mute',muted?'1':'0')}
+function applyRep(){var b=$('brep');b.innerHTML=REP+(rep==='one'?'<i>1</i>':'');b.classList.toggle('on',rep!=='off');b.title=RNAME[rep];b.setAttribute('aria-label',RNAME[rep]+' (누르면 바뀜)')}
+function list(){
+  var h='',p='';
+  SONGS.forEach(function(s,i){
+    var on=i===cur?' on':'';
+    h+='<button class="trk'+on+'" data-i="'+i+'"><span class="no">'+s.no+'</span><span><b>'+s.t+'</b><small>'+s.ro+' · '+s.s+'</small></span></button>';
+    p+='<button class="pl'+on+'" data-i="'+i+'"><span class="n">'+s.no+'</span><span class="w"><b>'+s.t+'</b><small>'+s.s+'</small></span><span class="du">'+s.len+'</span></button>'});
+  SOON.forEach(function(s){
+    h+='<div class="trk soon"><span class="no">'+s[0]+'</span><span><b>'+s[2]+'</b><small>'+s[1].toUpperCase()+' · 준비 중</small></span></div>';
+    p+='<div class="pl soon"><span class="n">'+s[0]+'</span><span class="w"><b>'+s[2]+'</b><small>준비 중</small></span></div>'});
+  $('tracks').innerHTML=h;$('pll').innerHTML=p;
+}
+function pos(v,t,d){
+  $('sbar').value=v;$('bbar').value=v;$('bbar').style.setProperty('--p',v/10+'%');
+  $('stm').textContent=fmt(t)+' / '+d;$('bcur').textContent=fmt(t);$('bdur').textContent=d;
+}
+function dur(){return au.duration?fmt(au.duration):SONGS[cur].len}
+function load(i,go){
   cur=i;var s=SONGS[i];
   au.src='audio/'+s.id+'.mp3';
   $('sro').textContent=s.ro;$('stt').textContent=s.t;$('sds').textContent=s.d;
+  $('btt').textContent=s.t;$('bss').textContent=s.s;
   $('slyr').innerHTML='<span class="cap">리라티온 가사 · 뜻</span>'+s.l.split('\n').map(function(x){if(!x)return '<div class="gap"></div>';var p=x.split('|');return '<div class="ln"><span class="ri">'+p[0]+'</span><span class="ko">'+p[1]+'</span></div>'}).join('');$('slyr').scrollTop=0;
-  $('sbar').value=0;$('stm').textContent='0:00 / 0:00';
-  list();if(play)au.play();
+  pos(0,0,s.len);
+  list();if(go)play();
 }
-$('tracks').addEventListener('click',function(e){var b=e.target.closest('button.trk');if(!b)return;var i=+b.dataset.i;if(i===cur){au.paused?au.play():au.pause()}else load(i,true)});
-$('spp').addEventListener('click',function(){au.paused?au.play():au.pause()});
-au.addEventListener('play',function(){$('sic').innerHTML=PAUSE;$('spp').setAttribute('aria-label','멈춤')});
-au.addEventListener('pause',function(){$('sic').innerHTML=PLAY;$('spp').setAttribute('aria-label','재생')});
-au.addEventListener('timeupdate',function(){if(!drag&&au.duration)$('sbar').value=Math.round(au.currentTime/au.duration*1000);$('stm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)});
-au.addEventListener('loadedmetadata',function(){$('stm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)});
-au.addEventListener('ended',function(){load((cur+1)%SONGS.length,true)});
-$('sbar').addEventListener('input',function(){drag=true});
-$('sbar').addEventListener('change',function(){if(au.duration)au.currentTime=this.value/1000*au.duration;drag=false});
-load(0,false);
+function step(d){load((cur+d+SONGS.length)%SONGS.length,!au.paused)}
+function pick(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;if(i===cur)toggle();else load(i,true)}
+$('tracks').addEventListener('click',pick);$('pll').addEventListener('click',pick);
+$('spp').addEventListener('click',toggle);$('bpp').addEventListener('click',toggle);
+$('bprev').addEventListener('click',function(){if(au.currentTime>3)au.currentTime=0;else step(-1)});
+$('bnext').addEventListener('click',function(){step(1)});
+$('bnow').addEventListener('click',function(){$('music').scrollIntoView()});
+$('brep').addEventListener('click',function(){rep=rep==='all'?'one':rep==='one'?'off':'all';put('khirusira_rep',rep);applyRep()});
+VR.forEach(function(r){r.addEventListener('input',function(){vol=r.value/100;muted=false;saveVol()})});
+VM.forEach(function(b){b.addEventListener('click',function(){if(vol===0){vol=.7;muted=false}else muted=!muted;saveVol()})});
+function icon(p){['sic','bic'].forEach(function(k){$(k).innerHTML=p?PAUSE:PLAY});['spp','bpp'].forEach(function(k){$(k).setAttribute('aria-label',p?'멈춤':'재생')})}
+au.addEventListener('play',function(){icon(true)});
+au.addEventListener('pause',function(){icon(false)});
+au.addEventListener('timeupdate',function(){if(!drag&&au.duration)pos(Math.round(au.currentTime/au.duration*1000),au.currentTime,dur())});
+au.addEventListener('ended',function(){
+  if(rep==='one'){au.currentTime=0;play()}
+  else if(rep==='all'||cur<SONGS.length-1)load((cur+1)%SONGS.length,true);
+  else{load(0,false);icon(false)}
+});
+['sbar','bbar'].forEach(function(k){
+  $(k).addEventListener('input',function(){drag=true;if(au.duration)pos(+this.value,this.value/1000*au.duration,dur())});
+  $(k).addEventListener('change',function(){if(au.duration)au.currentTime=this.value/1000*au.duration;drag=false});
+});
+function pop(o){$('plpop').hidden=!o;$('blist').setAttribute('aria-expanded',o);$('blist').setAttribute('aria-label',o?'재생 목록 닫기':'재생 목록 열기');$('blist').classList.toggle('on',o)}
+$('blist').addEventListener('click',function(){pop($('plpop').hidden)});
+$('plx').addEventListener('click',function(){pop(false);$('blist').focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('plpop').hidden){pop(false);$('blist').focus()}});
+document.addEventListener('click',function(e){if($('plpop').hidden)return;var p=e.composedPath();if(p.indexOf($('plpop'))<0&&p.indexOf($('bar'))<0)pop(false)});
+applyVol();applyRep();load(0,false);
 })();
 </script>
 </body>
