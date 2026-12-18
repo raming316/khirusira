@@ -16,7 +16,7 @@ var N=[ // 이름씨
  ['기사','kharothan','사람',''],['영웅','sirakhan','사람','노래의 꼭대기에 오른 사람'],
  ['노래','sira','사물',''],['맹세','phiyo','사물',''],['길','yorin','사물',''],['칼|검','thakan','사물',''],['심장','horo','사물',''],
  ['꿈','nimu','사물',''],['악몽','rönyönimu','사물','어두운 꿈'],['영원','næru','사물','옛말 · 잠든 글자 æ'],['마법','hæthion','사물','「깨어난 소리」'],
- ['신전','sirathon','사물','「노래의 성」'],['술','khiyal','사물','에일 · 포도주를 다 가리킨다'],['빵','phanya','사물',''],['동전','thal','사물',''],
+ ['신전','sirathon','사물','「노래의 성」'],['술','khiyal','사물','에일 · 포도주를 다 가리킨다'],['빵','phanya','사물',''],['동전|돈','thal','사물',''],
  ['금화','ryanthal','사물','해 동전'],['은화','hurinthal','사물','달 동전'],['동화','torethal','사물','땅 동전'],
  ['떨어진 별|별의 추락|추락','rithuru','사물','위키의 말. 채팅에서는 「떨어진 별」'],['소리 없는 것|괴물','muthion','사물','mu + thion'],
  ['새벽','riyora','때','별이 간다'],['아침','ryamio','때','해가 온다'],['한낮|낮|정오','ryakhan','때','해의 꼭대기'],['저녁','ryayora','때','해가 간다'],
@@ -27,7 +27,80 @@ var N=[ // 이름씨
  ['이|이것','yon','꼴','가리키는 말'],['마침내','hiyon','꼴',''],['다시','yara','꼴','yara mio = 돌아오다'],
  ['예|응|네','ia','대답',''],['아니|아니요|아니오','mu','대답','동사 앞에서는 부정'],
  ['고마워|고맙습니다|감사합니다|감사','hina','인사','공손하게는 Hinaren'],['미안해|미안합니다|죄송합니다','sumu','인사','공손하게는 Sumuren'],
- ['안녕|안녕하세요|밝아라','ranya','인사','만날 때. 공손하게는 Ranyaren'],['건배','riraki','인사','「별에게!」'],['맹세코','phiyo','인사','짧은 맹세']
+ ['안녕|안녕하세요|밝아라','ranya','인사','만날 때. 공손하게는 Ranyaren'],['건배','riraki','인사','「별에게!」'],['맹세코','phiyo','인사','짧은 맹세'],
+ // 날마다 쓰는 말 (2026-12-18)
+ ['누구','khano','일상',''],
+ ['무엇|뭐','honi','일상',''],
+ ['어디','töri','일상',''],
+ ['언제','hunyö','일상',''],
+ ['왜','nöhu','일상',''],
+ ['어떻게','sömi','일상',''],
+ ['얼마|얼마나','ryunse','일상','열 + 물음 끝'],
+ ['그것|그','hon','일상','yon(이) 과 짝'],
+ ['저것|저','yun','일상',''],
+ ['여기|이곳','yonti','일상','yon + ti'],
+ ['거기|그곳','honti','일상','hon + ti'],
+ ['저기|저곳','yunti','일상','yun + ti'],
+ ['오늘','yonryana','일상','이 해(날)'],
+ ['내일','nayo','일상',''],
+ ['어제','yölyu','일상',''],
+ ['지금','hiya','일상',''],
+ ['나중|뒤|다음','könyu','일상',''],
+ ['늘|항상|언제나','khalyo','꼴',''],
+ ['해(年)|년|한 해','ryanin','일상','해들, 곧 한 해'],
+ ['아직','mönu','꼴',''],
+ ['매우|아주|너무','khamo','꼴',''],
+ ['조금|좀','thomi','꼴','thomo(작다) 에서'],
+ ['모두|다|전부|모든','khalin','꼴',''],
+ ['같이|함께','hin','꼴','토씨 -hi 에서'],
+ ['그럼|그러면','hona','꼴','hon + a'],
+ ['그러나|하지만|그런데','murö','꼴','mu + rö'],
+ ['안|속','nin','일상',''],
+ ['밖','hyun','일상',''],
+ ['친구|동무|벗','hamyo','일상',''],
+ ['어머니|엄마','amya','일상',''],
+ ['아버지|아빠','apha','일상',''],
+ ['아이|아기|어린이','ryomi','일상',''],
+ ['손님','mioran','일상','오는 이'],
+ ['주인','khuran','일상',''],
+ ['적|원수','thakaran','일상','싸우는 이'],
+ ['남자|사내','haryo','일상',''],
+ ['여자|여인','hanya','일상',''],
+ ['이름','ryon','일상',''],
+ ['말|낱말|언어','thiora','일상','말하다로도 쓴다'],
+ ['집','hölum','일상',''],
+ ['문','khön','일상',''],
+ ['마을','hanto','일상',''],
+ ['성|도시','thon','일상','땅 이름 꼬리 -thon'],
+ ['나라','ran','일상','땅 이름 꼬리 -ran'],
+ ['배|배(舟)','sulyu','일상',''],
+ ['말(馬)','poya','일상',''],
+ ['밥|음식|먹을 것|끼니','khumun','일상','먹다 + n'],
+ ['일|일거리|일감','phalo','일상',''],
+ ['눈(目)|눈동자','niyan','일상','보는 것'],
+ ['손','thami','일상',''],
+ ['발','pono','일상',''],
+ ['머리','khanyo','일상','khan(꼭대기) 에서'],
+ ['피','hurum','일상',''],
+ ['상처','chiran','일상','찌른 것'],
+ ['약','somi','일상',''],
+ ['등불|등|불빛|횃불','phirin','일상','작은 불'],
+ ['활','hayakan','일상','바람 칼'],
+ ['창(槍)','chirakan','일상','찌르는 칼'],
+ ['방패','thoyakan','일상','지키는 칼'],
+ ['책|두루마리|기록','khinam','일상','글 뭉치'],
+ ['편지','yorakhin','일상','가는 글'],
+ ['돌|바위','khomi','일상',''],
+ ['나무','siru','일상','sirum(숲) 의 뿌리'],
+ ['풀','thanyo','일상','푸른 것'],
+ ['짐승','khorya','일상',''],
+ ['개','pomi','일상',''],
+ ['새','aranya','일상','하늘 것'],
+ ['물고기','surinya','일상','물 것'],
+ ['밀|곡식','hoyam','일상','거둔 것'],
+ ['이야기','siran','일상','노래한 것'],
+ ['소식','yorathion','일상','가는 소리'],
+ ['비','nuryu','일상','']
 ];
 var P=[ // 고유명사  [한국어, 로마자, 갈래, 풀이]
  ['리라도르|대륙','Riratore','땅','별의 땅'],['리라나|별의 호수','Rirana','땅','별의 호수'],['투무너|큰 강','Thumunö','땅','큰 강'],
@@ -44,13 +117,60 @@ var P=[ // 고유명사  [한국어, 로마자, 갈래, 풀이]
 var NUM=[['하나|한|일|1','thia',1],['둘|두|이|2','rio',2],['셋|세|삼|3','khama',3],['넷|네|사|4','huru',4],['다섯|오|5','yoha',5],
  ['여섯|육|6','sino',6],['일곱|칠|7','nuphu',7],['여덟|팔|8','khiru',8],['아홉|구|9','nyara',9],['열|십|10','ryun',10],['백|100','hyal',100],['천|1000','khiron',1000]];
 var V=[ // 움직씨 · 그림씨  [한국어 뿌리(「다」 뺀 것, 여럿은 |), 로마자 뿌리, 갈래, 풀이]  kind: v 움직씨 · a 그림씨
- ['노래하','sira','v',''],['가','yora','v',''],['오','mio','v',''],['보','niya','v',''],['싸우','thaka','v',''],['지키','thoya','v',''],
+ ['노래하','sira','v',''],['가|떠나','yora','v',''],['오','mio','v',''],['보','niya','v',''],['싸우','thaka','v',''],['지키','thoya','v',''],
  ['살','ria','v',''],['죽','humu','v',''],['먹','khumu','v',''],['사랑하','rao','v',''],['마시','suru','v',''],['고맙','hina','a',''],
  ['미안하','sumu','a',''],['맹세하','phiyo','v',''],['녹','yuru','v',''],['거두','hoya','v',''],['푸르','thana','a',''],
  ['밝','ranya','a',''],['어둡','rönyö','a',''],['작|가깝','thomo','a','멀다 · 가깝다로도 쓴다'],['크|멀','thumu','a','크다 · 멀다'],
  ['떨어지','thuru','v',''],['찬양하','zira','v','옛말 · 잠든 글자 z'],['경배하','numu','v','엎드리다'],['새롭','niro','a',''],
- ['잠들','munu','v',''],['깨어나|시작되','hæ','v','옛말 · 잠든 글자 æ'],['가꾸','phana','v',''],['맞이하','rona','v',''],
- ['꽂|찌르','chira','v',''],['끝내','thönu','v',''],['돌아오','yara mio','v','다시 오다'],['없|아니','mure','x','부정 mu + 이다 -re']
+ ['잠들|자','munu','v',''],['깨어나|시작되','hæ','v','옛말 · 잠든 글자 æ'],['가꾸','phana','v',''],['맞이하|만나','rona','v',''],
+ ['꽂|찌르','chira','v',''],['끝내','thönu','v',''],['돌아오','yara mio','v','다시 오다'],['없|아니','mure','x','부정 mu + 이다 -re'],
+ // 날마다 쓰는 말 (2026-12-18)
+ ['좋','khayo','a',''],
+ ['나쁘','söru','a',''],
+ ['많','ryunu','a','ryun(열) 에서'],
+ ['적','thiyo','a','thia(하나) 에서'],
+ ['빠르','pharo','a',''],
+ ['느리','munyu','a',''],
+ ['늙|오래되','hönyu','a',''],
+ ['뜨겁|덥','phiro','a','phira(불) 에서'],
+ ['차갑|춥','thumyu','a','thumi(눈) 에서'],
+ ['배고프|고프','khumyu','a',''],['모르','mu khino','v','알다 + 부정'],
+ ['아프','nöyu','a',''],
+ ['무섭|두렵','humyu','a','humu(죽다) 에서'],
+ ['기쁘','rano','a','ranya(밝다) 에서'],
+ ['슬프','nölu','a',''],
+ ['아름답|예쁘','miryo','a','mirya(꽃) 에서'],
+ ['강하|세','khalo','a',''],
+ ['약하','nyumu','a',''],
+ ['말하','thiora','v',''],
+ ['듣','sono','v',''],
+ ['알','khino','v','khin(글) 에서. 모르다 = mu khino'],
+ ['묻','sema','v','물음 끝 -se 에서'],
+ ['대답하|답하','iama','v','ia(예) 에서'],
+ ['주','hano','v',''],
+ ['받','nalo','v',''],
+ ['사','thalo','v','thal(동전) 에서'],
+ ['팔','khyomo','v',''],
+ ['찾','nyoha','v',''],
+ ['기다리','tharyo','v',''],
+ ['돕','phuyu','v',''],
+ ['머물|묵','hölyu','v','hölum(집) 에서'],
+ ['일어나|오르','khana','v','khan(꼭대기) 에서'],
+ ['앉','tolo','v',''],
+ ['서','sönu','v',''],
+ ['울','nulu','v',''],
+ ['웃','rayo','v',''],
+ ['걷','ponyo','v','ponu(발) 에서'],
+ ['달리|뛰','pharyo','v','pharo(빠르다) 에서'],
+ ['쓰|적','khinu','v','khin(글) 에서'],
+ ['읽','khinyo','v',''],
+ ['열','khöryu','v','khön(문) 에서'],
+ ['닫','khömu','v',''],
+ ['원하|바라','nyamo','v',''],
+ ['믿','phiyu','v','phiyo(맹세) 에서'],
+ ['되','yumu','v',''],
+ ['하','phano','v',''],
+ ['있','ora','v','없다는 mure']
 ];
 var ENDS=[['re','평서'],['se','물음'],['khe','시킴'],['me','함께하자'],['ne','꾸밈']];
 
@@ -109,7 +229,7 @@ function bright(v){return 'ㅏㅗㅑㅛㅏ'.indexOf(v)>=0;}
 function pastStem(st){ // 았/었 붙은 줄기
   var d=last(st),pre=st.slice(0,-1);
   if(!d)return null;
-  if(d[2]==='ㅂ'&&'어둡고맙가깝새롭'.indexOf(st.slice(-2))>=0){return pre+comp(d[0],d[1],'')+'웠';}   // ㅂ 벗어난 것: 어두웠
+  if(d[2]==='ㅂ'&&'어둡고맙가깝새롭뜨겁차갑무섭두렵아름답'.indexOf(st.slice(-2))>=0){return pre+comp(d[0],d[1],'')+'웠';}   // ㅂ 벗어난 것: 어두웠
   if(d[2]){return st+(bright(d[1])?'았':'었');}
   if(d[0]==='ㅎ'&&d[1]==='ㅏ')return pre+'했';
   if(d[1]==='ㅏ'||d[1]==='ㅐ'||d[1]==='ㅕ')return pre+comp(d[0],d[1],'ㅆ');
@@ -124,7 +244,7 @@ function stemForms(st){ // 현재 줄기 꼴 몇 가지: [받침 없는 줄기(�
   var d=last(st),pre=st.slice(0,-1);
   if(!d[2])return {bare:st,eu:st,rl:st};                                   // 가
   if(d[2]==='ㄹ')return {bare:pre+comp(d[0],d[1],''),eu:st,rl:pre+comp(d[0],d[1],'')};    // 살 → 사
-  if(d[2]==='ㅂ'&&'어둡고맙가깝새롭'.indexOf(st.slice(-2))>=0)return {bare:pre+comp(d[0],d[1],'')+'우',eu:pre+comp(d[0],d[1],'')+'우',rl:pre+comp(d[0],d[1],'')+'우',bu:1};
+  if(d[2]==='ㅂ'&&'어둡고맙가깝새롭뜨겁차갑무섭두렵아름답'.indexOf(st.slice(-2))>=0)return {bare:pre+comp(d[0],d[1],'')+'우',eu:pre+comp(d[0],d[1],'')+'우',rl:pre+comp(d[0],d[1],'')+'우',bu:1};
   return {bare:st,eu:st+'으',rl:st+'으'};                                   // 먹 → 먹으
 }
 function put(form,v,t,e,p,h){if(form&&!FORMS[form])FORMS[form]={v:v,t:t||'',e:e||'re',p:p?1:0,h:h?1:0};}
@@ -239,15 +359,15 @@ function toRi(text){
     [[t,''],sp1].forEach(function(c){if(found)return;var w=c[0],pl='';if(/들$/.test(w)&&w.length>1&&!KO2[w]){w=w.slice(0,-1);pl='in';}
       if(KO2[w]&&KO2[w].type!=='num'){found=KO2[w];pk=c[1];plural=pl;}});
     if(found){out.push({ko:t,ro:found.ro.replace(/ /g,'')+plural+pk,gl:found.ko+(plural?' + 들':'')+(pk?' + '+PKO[pk]:''),kind:found.type==='p'?'이름':found.kind});if(punct)out[out.length-1].ro+=punct;continue;}
-    // 모르는 말: 이름으로 보고 한글 읽기를 로마자로
-    out.push({ko:t,ro:cap(romanize(sp1[0]))+sp1[1],gl:'사전에 없음 · 이름으로 봄'+(sp1[1]?' + '+PKO[sp1[1]]:''),kind:'?',unk:1});
+    // 모르는 말: 로마자로 흘려보내지 않고 ? 로 비운다(2026-12-18). 이름이라면 쓸 수 있게 소리 옮김은 name 에 따로 둔다
+    out.push({ko:t,ro:'?'+sp1[1],name:cap(romanize(sp1[0]))+sp1[1],gl:'리라티온에 없는 말'+(sp1[1]?' + '+PKO[sp1[1]]:''),kind:'?',unk:1});
     if(punct)out[out.length-1].ro+=punct;
   }
   // 「왕이 아니다」: 아니다 앞 이름씨의 토씨를 뗀다
   for(i=1;i<out.length;i++){if(/^mure/.test(out[i].ro)&&/ri$/.test(out[i-1].ro)&&!out[i-1].unk)out[i-1].ro=out[i-1].ro.replace(/ri$/,'');}
   var sent=out.map(function(x){return x.ro;}).join(' ');
   if(sent)sent=cap(sent);
-  return {roma:sent,hangul:out.map(function(x){return reading(x.ro.replace(/[.,!?…]+$/,''))+(/[.,!?…]+$/.exec(x.ro)||[''])[0];}).join(' '),words:out};
+  return {roma:sent,hangul:out.map(function(x){if(x.unk)return x.ro;return reading(x.ro.replace(/[.,!?…]+$/,''))+(/[.,!?…]+$/.exec(x.ro)||[''])[0];}).join(' '),words:out,unknown:out.filter(function(x){return x.unk;}).map(function(x){return x.ko;})};
 }
 var MOOD={re:'평서',se:'물음',khe:'시킴',me:'함께하자',ne:'꾸밈'};
 function featGloss(f){return (f.t==='l'?' · 지난 일':f.t==='m'?' · 올 일':'')+(f.h?' · 높임':'')+(f.p?' · 공손':'')+' · '+MOOD[f.e];}
@@ -297,6 +417,9 @@ function toKo(text){
       if(neg&&out.length)out[out.length-1].gl='부정 (뒤 움직씨에 붙음)';neg=false;yara=false;out.push(item);return;}
     if(nn){item.gl=nn.e.ko+(nn.pl?'들':'')+(nn.pk?' + '+PKO[nn.pk]:'');item.kind=nn.e.kind;item.note=nn.e.note;yara=(w==='yara');out.push(item);return;}
     if(pv){item.gl=glossVerb(pv,neg,yara);item.kind=ROVERB[pv.root].kind;neg=false;out.push(item);return;}
+    // 이름씨 + 이다: khanoren = 누구입니까 (2026-12-18)
+    var cp=/^(.+?)(l?)(re|se)(n?)$/.exec(w),cn=cp&&lookupNoun(cp[1]);
+    if(cn&&!cn.pk&&!cn.pl){item.gl=cn.e.ko+' + 이다'+(cp[2]?' · 지난 일':'')+(cp[3]==='se'?' · 물음':'')+(cp[4]?' · 공손':'');item.kind='이름씨+이다';item.note=cn.e.note;out.push(item);return;}
     item.gl='사전에 없는 말';item.kind='?';item.unk=1;out.push(item);
   });
   return {words:out,gloss:out.map(function(x){return x.gl;}).join(' · ')};

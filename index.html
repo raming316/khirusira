@@ -458,8 +458,8 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 
 <div class="modal" id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 
-<script src="data.js?v=6"></script>
-<script src="lang.js?v=1"></script>
+<script src="data.js?v=7"></script>
+<script src="lang.js?v=2"></script>
 <script>
 (function(){
 var D=window.KS||{books:[],people:[]};
@@ -656,10 +656,10 @@ $('#q').addEventListener('input',function(){
     var m=mode;if(m==='auto')m=/[가-힣]/.test(t)?'ko':'ri';
     var h;
     if(m==='ko'){
-      var r=RT.toRi(t),unk=r.words.filter(function(w){return w.unk;}).length;
-      h='<div class="big">'+esc(r.roma)+'</div><div class="hg">'+esc(r.hangul)+'</div>'
-        +tbl(r.words.map(function(w){return '<tr'+(w.unk?' class="unk"':'')+'><td>'+esc(w.ko)+'</td><td class="ro">'+esc(w.ro)+'</td><td>'+esc(RT.reading(w.ro.replace(/[.,!?…]+$/,'')))+'</td><td>'+esc(w.gl)+'</td></tr>';}),['한국어','리라티온','읽기','풀이'])
-        +(unk?'<p class="hint" style="margin-top:8px">사전에 없는 낱말 '+unk+'개는 이름으로 보고 소리대로 옮겼어요. 한글로 적은 리라티온이라면 위에서 「리라티온 → 한국어」를 고르세요.</p>':'');
+      var r=RT.toRi(t),unk=r.words.filter(function(w){return w.unk;});
+      h=(unk.length?'<p class="hint" style="margin:0 0 10px;color:#d8927a;font-size:14px">⚠ 아직 리라티온에 없는 말: '+esc(unk.map(function(w){return w.ko;}).join(', '))+'. 이 자리는 「?」로 비웠어요. 이대로 보내면 이야기 속 사람들은 못 알아들어요. 다른 말로 바꾸거나, 사람 이름이라면 소리 옮김을 쓰세요.</p>':'')
+        +'<div class="big">'+esc(r.roma)+'</div><div class="hg">'+esc(r.hangul)+'</div>'
+        +tbl(r.words.map(function(w){return '<tr'+(w.unk?' class="unk"':'')+'><td>'+esc(w.ko)+'</td><td class="ro">'+esc(w.ro)+'</td><td>'+esc(w.unk?'—':RT.reading(w.ro.replace(/[.,!?…]+$/,'')))+'</td><td>'+esc(w.gl)+(w.unk?' · 이름이라면 '+w.name:'')+'</td></tr>';}),['한국어','리라티온','읽기','풀이']);
     }else{
       var k=RT.toKo(t);
       h='<div class="big">'+esc(k.words.map(function(w){return w.ro;}).join(' '))+'</div><div class="hg">'+esc(k.words.map(function(w){return w.hg;}).join(' '))+'</div><div class="gl">'+esc(k.gloss)+'</div>'
