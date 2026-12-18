@@ -321,7 +321,8 @@ function stripPart(t){ // 토씨 떼기(「에게는」처럼 둘 겹친 것도)
     if(!hit)break;w=w.slice(0,-hit[0].length);if(!pk||hit[1]!=='ri')pk=hit[1];n++;if(hit[1]!=='ri')break;}
   return [w,pk];
 }
-function toRi(text){
+function toRi(text,unkMode){ // unkMode: 'ko'(모르는 말은 한글 그대로 · 기본) · 'roma'(소리 옮김) · '?'
+  unkMode=unkMode||'ko';
   var toks=text.replace(/[“”"「」『』]/g,' ').split(/\s+/).filter(Boolean),out=[],i,t;
   for(i=0;i<toks.length;i++){
     t=toks[i];var punct='';var pm=/([.,!?…]+)$/.exec(t);if(pm){punct=pm[1];t=t.slice(0,-punct.length);}
@@ -360,7 +361,8 @@ function toRi(text){
       if(KO2[w]&&KO2[w].type!=='num'){found=KO2[w];pk=c[1];plural=pl;}});
     if(found){out.push({ko:t,ro:found.ro.replace(/ /g,'')+plural+pk,gl:found.ko+(plural?' + 들':'')+(pk?' + '+PKO[pk]:''),kind:found.type==='p'?'이름':found.kind});if(punct)out[out.length-1].ro+=punct;continue;}
     // 모르는 말: 로마자로 흘려보내지 않고 ? 로 비운다(2026-12-18). 이름이라면 쓸 수 있게 소리 옮김은 name 에 따로 둔다
-    out.push({ko:t,ro:'?'+sp1[1],name:cap(romanize(sp1[0]))+sp1[1],gl:'리라티온에 없는 말'+(sp1[1]?' + '+PKO[sp1[1]]:''),kind:'?',unk:1});
+    var nm=cap(romanize(sp1[0]))+sp1[1],uro=unkMode==='roma'?nm:unkMode==='?'?'?'+sp1[1]:sp1[0]+(sp1[1]?'-'+sp1[1]:'');
+    out.push({ko:t,ro:uro,name:nm,gl:'리라티온에 없는 말'+(sp1[1]?' + '+PKO[sp1[1]]:'')+(unkMode==='roma'?' · 소리 옮김(이야기 속 사람이 되읽음)':unkMode==='ko'?' · 한글 그대로':''),kind:'?',unk:1});
     if(punct)out[out.length-1].ro+=punct;
   }
   // 「왕이 아니다」: 아니다 앞 이름씨의 토씨를 뗀다

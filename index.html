@@ -403,10 +403,11 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 <section id="lang"><div class="wrap">
   <div class="eyebrow">THE TONGUE</div>
   <h2 class="t">리라티온 번역기</h2>
-  <p class="lead">대륙어 리라티온은 사전과 규칙이 정해진 말이다. 한국어를 적으면 리라티온으로, 리라티온을 적으면 한국어로 풀어 준다. 사전에 없는 낱말은 「?」로 비우고 알려 준다. 그런 말이 섞인 문장은 이야기 속 사람들이 알아듣지 못한다. 한글로 적은 리라티온도 읽는다.</p>
+  <p class="lead">대륙어 리라티온은 사전과 규칙이 정해진 말이다. 한국어를 적으면 리라티온으로, 리라티온을 적으면 한국어로 풀어 준다. 사전에 없는 낱말은 한글 그대로 두거나 소리대로 로마자로 옮긴다. 어느 쪽이든 이야기 속 사람들은 한국어로 알아듣는다. 한글로 적은 리라티온도 읽는다.</p>
   <div class="tr">
     <div class="trbox">
       <div class="modes" id="trmodes"><button class="chip on" data-m="auto">자동</button><button class="chip" data-m="ko">한국어 → 리라티온</button><button class="chip" data-m="ri">리라티온 → 한국어</button></div>
+      <div class="modes" id="trunk" style="margin-top:6px"><span style="color:var(--dim);font-size:12.5px;align-self:center;margin-right:4px">사전에 없는 말은</span><button class="chip on" data-u="ko">한글 그대로</button><button class="chip" data-u="roma">소리로 옮김</button><button class="chip" data-u="?">? 로 비움</button></div>
       <textarea id="trq" placeholder="예: 나는 별을 본다 / Aronri rirami niyare / 아론리 리라미 니야르" aria-label="번역할 글"></textarea>
       <div class="ex">예문
         <button class="exb">나는 별을 본다</button><button class="exb">저는 왕께 맹세합니다</button><button class="exb">우리는 사람들을 지킬 것이다</button><button class="exb">가지 마라</button><button class="exb">해보다 밝은 별</button><button class="exb">술 두 잔 마실래?</button><button class="exb">여덟 번째 노래</button>
@@ -458,8 +459,8 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 
 <div class="modal" id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 
-<script src="data.js?v=7"></script>
-<script src="lang.js?v=2"></script>
+<script src="data.js?v=8"></script>
+<script src="lang.js?v=3"></script>
 <script>
 (function(){
 var D=window.KS||{books:[],people:[]};
@@ -647,7 +648,7 @@ $('#q').addEventListener('input',function(){
 /* ── 리라티온 번역기 (lang.js) ── */
 (function(){
   if(!window.RT){$('#trout').innerHTML='<p class="hint">번역기를 불러오지 못했어요.</p>';return;}
-  var mode='auto',q=$('#trq'),box=$('#trout');
+  var mode='auto',unkMode='ko',q=$('#trq'),box=$('#trout');
   var KIND={re:'평서',se:'물음',khe:'시킴',me:'함께하자',ne:'꾸밈'};
   function tbl(rows,heads){return '<table class="wt"><tr>'+heads.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.join('')+'</table>';}
   function run(){
@@ -656,10 +657,11 @@ $('#q').addEventListener('input',function(){
     var m=mode;if(m==='auto')m=/[가-힣]/.test(t)?'ko':'ri';
     var h;
     if(m==='ko'){
-      var r=RT.toRi(t),unk=r.words.filter(function(w){return w.unk;});
-      h=(unk.length?'<p class="hint" style="margin:0 0 10px;color:#d8927a;font-size:14px">⚠ 아직 리라티온에 없는 말: '+esc(unk.map(function(w){return w.ko;}).join(', '))+'. 이 자리는 「?」로 비웠어요. 이대로 보내면 이야기 속 사람들은 못 알아들어요. 다른 말로 바꾸거나, 사람 이름이라면 소리 옮김을 쓰세요.</p>':'')
+      var r=RT.toRi(t,unkMode),unk=r.words.filter(function(w){return w.unk;});
+      var umsg=unkMode==='ko'?'한글 그대로 두었어요. 이야기 속 사람들은 그대로 알아들어요.':unkMode==='roma'?'소리대로 로마자로 옮겼어요. 이야기 속 사람들이 한글로 되읽어 알아듣지만, 긴 말은 가끔 틀릴 수 있어요.':'「?」로 비웠어요. 이대로 보내면 못 알아들어요.';
+      h=(unk.length?'<p class="hint" style="margin:0 0 10px;color:#d8927a;font-size:14px">⚠ 아직 리라티온에 없는 말: '+esc(unk.map(function(w){return w.ko;}).join(', '))+'. '+umsg+'</p>':'')
         +'<div class="big">'+esc(r.roma)+'</div><div class="hg">'+esc(r.hangul)+'</div>'
-        +tbl(r.words.map(function(w){return '<tr'+(w.unk?' class="unk"':'')+'><td>'+esc(w.ko)+'</td><td class="ro">'+esc(w.ro)+'</td><td>'+esc(w.unk?'—':RT.reading(w.ro.replace(/[.,!?…]+$/,'')))+'</td><td>'+esc(w.gl)+(w.unk?' · 이름이라면 '+w.name:'')+'</td></tr>';}),['한국어','리라티온','읽기','풀이']);
+        +tbl(r.words.map(function(w){return '<tr'+(w.unk?' class="unk"':'')+'><td>'+esc(w.ko)+'</td><td class="ro">'+esc(w.ro)+'</td><td>'+esc(w.unk?'—':RT.reading(w.ro.replace(/[.,!?…]+$/,'')))+'</td><td>'+esc(w.gl)+(w.unk&&unkMode!=='roma'?' · 소리로는 '+w.name:'')+'</td></tr>';}),['한국어','리라티온','읽기','풀이']);
     }else{
       var k=RT.toKo(t);
       h='<div class="big">'+esc(k.words.map(function(w){return w.ro;}).join(' '))+'</div><div class="hg">'+esc(k.words.map(function(w){return w.hg;}).join(' '))+'</div><div class="gl">'+esc(k.gloss)+'</div>'
@@ -669,6 +671,7 @@ $('#q').addEventListener('input',function(){
   }
   q.addEventListener('input',run);
   $('#trmodes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;mode=b.getAttribute('data-m');[].forEach.call($('#trmodes').children,function(c){c.classList.toggle('on',c===b);});run();});
+  $('#trunk').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;unkMode=b.getAttribute('data-u');[].forEach.call($('#trunk').querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b);});run();});
   document.querySelectorAll('.exb').forEach(function(b){b.addEventListener('click',function(){q.value=b.textContent;run();});});
   run();
   /* 낱말 사전 */
