@@ -145,6 +145,45 @@ mark{background:#5a4416;color:#ffe9b0;padding:0 2px;border-radius:2px}
 .sheet dl{margin:0}
 .sheet dt{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.15em;margin-top:14px}
 .sheet dd{margin:4px 0 0;color:#d6d2c3;font-size:15px}
+.sheet .mface{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);float:right;margin:0 0 10px 14px;background:var(--bg2)}
+/* 사람 찾기 · 얼굴 */
+.psearch{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.psearch input{flex:1;min-width:240px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:6px;font-family:inherit;font-size:14px}
+.psearch input:focus{outline:none;border-color:var(--gold)}
+.psearch .n{color:var(--dim);font-size:13px}
+.pc img.av{object-fit:cover;display:block;padding:0}
+.pc .hit{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.5}
+.pc .hit mark,.dgrid mark{background:#3a3118;color:var(--gold2);padding:0 1px}
+.pempty{color:var(--dim);padding:20px 4px}
+/* 리라티온 번역기 */
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.trbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-height:120px}
+.trbox textarea{width:100%;min-height:120px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:6px;font-family:inherit;font-size:15px;resize:vertical;line-height:1.6}
+.trbox textarea:focus{outline:none;border-color:var(--gold)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ex{margin-top:10px;font-size:13px;color:var(--dim)}
+.ex button{background:none;border:1px solid var(--line);color:#c9c5b6;border-radius:999px;padding:4px 10px;margin:4px 4px 0 0;cursor:pointer;font-family:inherit;font-size:12.5px}
+.ex button:hover{border-color:var(--gold);color:var(--gold2)}
+.trout .big{font-family:var(--serif);font-size:24px;color:var(--gold2);line-height:1.45;word-break:keep-all}
+.trout .hg{color:#c9c5b6;margin-top:4px;font-size:15px}
+.trout .gl{color:#d6d2c3;margin-top:8px;font-size:14.5px;line-height:1.6}
+.trout .hint,.dict .hint{color:var(--dim);font-size:13px;line-height:1.7}
+.wt{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.wt td,.wt th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wt th{color:var(--gold);font-weight:600;font-size:11.5px;letter-spacing:.12em}
+.wt .ro{font-family:var(--serif);color:var(--gold2);font-size:15px}
+.wt tr.unk td{color:#d8927a}
+.wt small{color:var(--dim)}
+.dict{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 16px 14px}
+.dict summary{cursor:pointer;font-family:var(--serif);color:var(--gold2);font-size:16px;padding:8px 0}
+.dict summary span{color:var(--dim);font-size:13px;font-family:var(--sans)}
+.dict input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:6px;font-family:inherit;font-size:14px;margin:6px 0 12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.dgrid .w{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:13px}
+.dgrid .w b{font-family:var(--serif);color:var(--gold2);font-size:15px}
+.dgrid .w .k{color:var(--dim);font-size:11px;margin-left:6px}
+.dgrid .w small{display:block;color:var(--dim);margin-top:2px}
+@media (max-width:820px){.tr{grid-template-columns:1fr}}
 
 /* 노래 */
 .music{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
@@ -243,6 +282,7 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   <a class="m" href="#map">대륙</a>
   <a class="m" href="#play">즐기는 법</a>
   <a class="m" href="#people">사람들</a>
+  <a class="m" href="#lang">말</a>
   <a class="m" href="#codex">안내서</a>
 </div></nav>
 
@@ -349,8 +389,31 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
   <div class="eyebrow">THE PEOPLE</div>
   <h2 class="t">대륙의 사람들</h2>
   <p class="lead">이름을 가진 사람은 예순둘이다. 누르면 자세한 이야기가 열린다. 저마다 말하지 않는 사정이 있고, 그것은 이야기 속에서 직접 들어야 한다.</p>
+  <div class="psearch"><input id="pq" type="search" placeholder="이름 · 호칭 · 나라 · 있는 곳으로 찾기 (예: 기사, 도란톤, 주점, 누루툰)" aria-label="사람 찾기"><span class="n" id="pcount"></span></div>
   <div class="chips" id="pchips"></div>
   <div class="people" id="plist"></div>
+</div></section>
+
+<section id="lang"><div class="wrap">
+  <div class="eyebrow">THE TONGUE</div>
+  <h2 class="t">리라티온 번역기</h2>
+  <p class="lead">대륙어 리라티온은 사전과 규칙이 정해진 말이다. 한국어를 적으면 리라티온으로, 리라티온을 적으면 한국어로 풀어 준다. 사전에 없는 낱말은 이름으로 보고 그대로 옮긴다. 한글로 적은 리라티온도 읽는다.</p>
+  <div class="tr">
+    <div class="trbox">
+      <div class="modes" id="trmodes"><button class="chip on" data-m="auto">자동</button><button class="chip" data-m="ko">한국어 → 리라티온</button><button class="chip" data-m="ri">리라티온 → 한국어</button></div>
+      <textarea id="trq" placeholder="예: 나는 별을 본다 / Aronri rirami niyare / 아론리 리라미 니야르" aria-label="번역할 글"></textarea>
+      <div class="ex">예문
+        <button class="exb">나는 별을 본다</button><button class="exb">저는 왕께 맹세합니다</button><button class="exb">우리는 사람들을 지킬 것이다</button><button class="exb">가지 마라</button><button class="exb">해보다 밝은 별</button><button class="exb">술 두 잔 마실래?</button><button class="exb">여덟 번째 노래</button>
+        <button class="exb">Ryanahi riraki phiyoren.</button><button class="exb">Rira rira rönyöre</button><button class="exb">Haronri khiromki yoralle.</button><button class="exb">Toran mure</button>
+      </div>
+    </div>
+    <div class="trbox trout" id="trout"></div>
+  </div>
+  <details class="dict"><summary>낱말 사전 <span id="dcount"></span></summary>
+    <input id="dq" type="search" placeholder="뜻 · 로마자 · 한글로 찾기" aria-label="사전 찾기">
+    <div class="dgrid" id="dlist"></div>
+    <p class="hint">토씨: 리(은·는·이·가) 미(을·를) 니(의) 디(에·에서) 기(으로·에게) 히(와·과) 시(으로써) 비(보다) 인(들) · 동사 끝: 르(평서) 스(물음) 크(시킴) 므(함께하자) 느(꾸밈) · 공손은 끝에 ㄴ · 지난 일은 뿌리에 ㄹ받침, 올 일은 ㅁ받침 · 높임은 뿌리 뒤 -이- · 부정은 앞에 무(mu)</p>
+  </details>
 </div></section>
 
 <section id="codex"><div class="wrap">
@@ -389,7 +452,8 @@ footer .roma{font-family:var(--serif);letter-spacing:.4em;color:var(--gold);marg
 
 <div class="modal" id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="닫기">×</button><div id="mbody"></div></div></div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="lang.js?v=1"></script>
 <script>
 (function(){
 var D=window.KS||{books:[],people:[]};
@@ -479,17 +543,35 @@ function firstOf(b){for(var i=0;i<CH.length;i++)if(CH[i].b===b)return i;return -
 var REG=[['all','모두']].concat(REALMS.map(function(r){return [r[0],r[1].split(' ')[0]];}));
 var curReg='all';
 function drawChips(){$('#pchips').innerHTML=REG.map(function(r){var n=r[0]==='all'?D.people.length:D.people.filter(function(p){return p.region===r[0];}).length;return '<button class="chip'+(curReg===r[0]?' on':'')+'" data-r="'+r[0]+'">'+r[1]+' '+n+'</button>';}).join('');}
+var FACE='https://itimg.kr/8265/khirusira/face/';
+function avatar(p){return p.code?'<img class="av" src="'+FACE+p.code+'.webp" alt="" loading="lazy" width="46" height="46">':'<div class="av">'+esc(p.name.charAt(0))+'</div>';}
+/* 사람 찾기: 이름 · 로마자 · 호칭 · 나라 · 프로필 · 항목(지금 놓인 자리 · 만나는 곳 …)에서 찾는다 */
+function personMatch(p,k){
+  if(!k)return {ok:true};
+  var low=k.toLowerCase();
+  if(p.name.indexOf(k)>=0||p.roma.toLowerCase().indexOf(low)>=0||p.sub.indexOf(k)>=0||p.regionName.indexOf(k)>=0)return {ok:true};
+  if(p.profile.indexOf(k)>=0)return {ok:true,where:'프로필',text:p.profile};
+  for(var i=0;i<p.fields.length;i++){var t=p.fields[i][1];if(t.indexOf(k)>=0||p.fields[i][0].indexOf(k)>=0)return {ok:true,where:p.fields[i][0],text:t};}
+  if(p.quote&&p.quote.indexOf(k)>=0)return {ok:true,where:'말',text:p.quote};
+  return {ok:false};
+}
+function snippet(text,k){var a=text.indexOf(k);if(a<0)return esc(text.slice(0,60));var s=Math.max(0,a-22);return (s?'…':'')+esc(text.slice(s,a))+'<mark>'+esc(k)+'</mark>'+esc(text.slice(a+k.length,a+k.length+40))+'…';}
 function drawPeople(){
+  var k=($('#pq').value||'').trim(),n=0;
   $('#plist').innerHTML=D.people.map(function(p,i){
     if(curReg!=='all'&&p.region!==curReg) return '';
-    return '<button class="pc" data-p="'+i+'"><div class="av">'+esc(p.name.charAt(0))+'</div><b>'+esc(p.name)+'</b><div class="ro">'+esc(p.roma.toUpperCase())+'</div><div class="sb">'+esc(p.sub)+'</div><div class="rg">'+esc(p.regionName)+(p.sex?' · '+p.sex:'')+(p.age?' · '+p.age+'세':'')+'</div></button>';
-  }).join('');
+    var m=personMatch(p,k);if(!m.ok)return '';n++;
+    return '<button class="pc" data-p="'+i+'">'+avatar(p)+'<b>'+esc(p.name)+'</b><div class="ro">'+esc(p.roma.toUpperCase())+'</div><div class="sb">'+esc(p.sub)+'</div><div class="rg">'+esc(p.regionName)+(p.sex?' · '+p.sex:'')+(p.age?' · '+p.age+'세':'')+'</div>'
+      +(m.where?'<div class="hit">'+esc(m.where)+' · '+snippet(m.text.split('\n').join(' '),k)+'</div>':'')+'</button>';
+  }).join('')||'<p class="pempty">「'+esc(k)+'」에 맞는 사람이 없어요. 이름 · 호칭 · 나라 이름 · 있는 곳(주점 이름, 도시 이름)으로 찾아 보세요.</p>';
+  $('#pcount').textContent=k?('「'+k+'」 '+n+'명'):(curReg==='all'?D.people.length+'명':n+'명');
 }
+$('#pq').addEventListener('input',drawPeople);
 $('#pchips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;curReg=c.getAttribute('data-r');drawChips();drawPeople();});
 $('#plist').addEventListener('click',function(e){var c=e.target.closest('.pc');if(c)openPerson(+c.getAttribute('data-p'));});
 function openPerson(i){
   var p=D.people[i];if(!p)return;
-  var h='<div class="ro">'+esc(p.roma.toUpperCase())+'</div><h3>'+esc(p.name)+'</h3><div class="sb">'+esc(p.sub)+'</div><div class="pf md">'+inline(p.profile)+'</div>';
+  var h=(p.code?'<img class="mface" src="'+FACE+p.code+'.webp" alt="">':'')+'<div class="ro">'+esc(p.roma.toUpperCase())+'</div><h3>'+esc(p.name)+'</h3><div class="sb">'+esc(p.sub)+'</div><div class="pf md">'+inline(p.profile)+'</div>';
   if(p.quote) h+='<div class="q">'+esc(p.quote).split(' · ').join('<br>')+'</div>';
   h+='<dl class="md">'+p.fields.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+inline(f[1]).split('\n').join('<br>')+'</dd>';}).join('')+'</dl>';
   $('#mbody').innerHTML=h;$('#modal').hidden=false;document.body.style.overflow='hidden';
@@ -555,6 +637,45 @@ $('#q').addEventListener('input',function(){
   if(!hits.length) h+='<p style="color:var(--dim)">찾는 낱말이 나오는 글이 없어요.</p>';
   $('#page').innerHTML=h+'</div>';
 });
+
+/* ── 리라티온 번역기 (lang.js) ── */
+(function(){
+  if(!window.RT){$('#trout').innerHTML='<p class="hint">번역기를 불러오지 못했어요.</p>';return;}
+  var mode='auto',q=$('#trq'),box=$('#trout');
+  var KIND={re:'평서',se:'물음',khe:'시킴',me:'함께하자',ne:'꾸밈'};
+  function tbl(rows,heads){return '<table class="wt"><tr>'+heads.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.join('')+'</table>';}
+  function run(){
+    var t=q.value.trim();
+    if(!t){box.innerHTML='<p class="hint">왼쪽에 적으면 바로 바뀌어요.<br>한국어는 「누가 무엇을 한다」 꼴로 적을 때 가장 잘 돼요. 사전에 있는 낱말은 아래 「낱말 사전」에서 볼 수 있어요.</p>';return;}
+    var m=mode;if(m==='auto')m=/[가-힣]/.test(t)?'ko':'ri';
+    var h;
+    if(m==='ko'){
+      var r=RT.toRi(t),unk=r.words.filter(function(w){return w.unk;}).length;
+      h='<div class="big">'+esc(r.roma)+'</div><div class="hg">'+esc(r.hangul)+'</div>'
+        +tbl(r.words.map(function(w){return '<tr'+(w.unk?' class="unk"':'')+'><td>'+esc(w.ko)+'</td><td class="ro">'+esc(w.ro)+'</td><td>'+esc(RT.reading(w.ro.replace(/[.,!?…]+$/,'')))+'</td><td>'+esc(w.gl)+'</td></tr>';}),['한국어','리라티온','읽기','풀이'])
+        +(unk?'<p class="hint" style="margin-top:8px">사전에 없는 낱말 '+unk+'개는 이름으로 보고 소리대로 옮겼어요. 한글로 적은 리라티온이라면 위에서 「리라티온 → 한국어」를 고르세요.</p>':'');
+    }else{
+      var k=RT.toKo(t);
+      h='<div class="big">'+esc(k.words.map(function(w){return w.ro;}).join(' '))+'</div><div class="hg">'+esc(k.words.map(function(w){return w.hg;}).join(' '))+'</div><div class="gl">'+esc(k.gloss)+'</div>'
+        +tbl(k.words.map(function(w){return '<tr'+(w.unk?' class="unk"':'')+'><td class="ro">'+esc(w.ro)+'</td><td>'+esc(w.hg)+'</td><td>'+esc(w.gl)+(w.note?' <small>'+esc(w.note)+'</small>':'')+'</td><td>'+esc(w.kind||'')+'</td></tr>';}),['리라티온','읽기','뜻','갈래']);
+    }
+    box.innerHTML=h;
+  }
+  q.addEventListener('input',run);
+  $('#trmodes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;mode=b.getAttribute('data-m');[].forEach.call($('#trmodes').children,function(c){c.classList.toggle('on',c===b);});run();});
+  document.querySelectorAll('.exb').forEach(function(b){b.addEventListener('click',function(){q.value=b.textContent;run();});});
+  run();
+  /* 낱말 사전 */
+  var dl=$('#dlist'),dq=$('#dq');
+  $('#dcount').textContent=RT.LEX.length+'낱말';
+  function drawDict(){
+    var k=dq.value.trim(),low=k.toLowerCase();
+    var rows=RT.LEX.filter(function(w){return !k||w.ko.indexOf(k)>=0||w.ro.toLowerCase().indexOf(low)>=0||w.hg.indexOf(k)>=0||w.kind.indexOf(k)>=0;});
+    function hl(s){return k&&s.indexOf(k)>=0?esc(s).split(esc(k)).join('<mark>'+esc(k)+'</mark>'):esc(s);}
+    dl.innerHTML=rows.map(function(w){return '<div class="w"><b>'+hl(w.ro)+'</b> <span>'+hl(w.hg)+'</span><span class="k">'+esc(w.kind)+'</span><small>'+hl(w.ko)+(w.note?' — '+esc(w.note):'')+'</small></div>';}).join('')||'<p class="hint">맞는 낱말이 없어요.</p>';
+  }
+  dq.addEventListener('input',drawDict);drawDict();
+})();
 
 /* ── 밤하늘: 별과 떨어지는 별 ── */
 (function(){
